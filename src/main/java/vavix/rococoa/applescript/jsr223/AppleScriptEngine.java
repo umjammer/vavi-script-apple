@@ -9,8 +9,9 @@ package vavix.rococoa.applescript.jsr223;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringWriter;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.util.Arrays;
-import java.util.logging.Level;
 import javax.script.Bindings;
 import javax.script.ScriptContext;
 import javax.script.ScriptEngine;
@@ -24,7 +25,6 @@ import org.rococoa.ObjCObjectByReference;
 import org.rococoa.cocoa.foundation.NSDictionary;
 import org.rococoa.cocoa.foundation.NSProcessInfo;
 import vavi.util.ByteUtil;
-import vavi.util.Debug;
 import vavix.rococoa.foundation.AEConverter;
 import vavix.rococoa.foundation.NSAppleEventDescriptor;
 import vavix.rococoa.foundation.NSAppleScript;
@@ -38,6 +38,8 @@ import vavix.rococoa.foundation.NSAppleScript;
  */
 public class AppleScriptEngine implements ScriptEngine {
 
+    private static final Logger logger = System.getLogger(AppleScriptEngine.class.getName());
+
     /** */
     private static final String __ENGINE_VERSION__ = "0.0 release v1";
     /** */
@@ -48,12 +50,12 @@ public class AppleScriptEngine implements ScriptEngine {
     private static final String STR_THISLANGUAGE = "AppleScript";
 
     /** */
-    private ScriptEngineFactory factory;
+    private final ScriptEngineFactory factory;
 
     /** */
     private ScriptContext defaultContext;
 
-    private static AEConverter converter = new AEConverter();
+    private static final AEConverter converter = new AEConverter();
 
     /** */
     public AppleScriptEngine(AppleScriptEngineFactory factory) {
@@ -91,12 +93,12 @@ public class AppleScriptEngine implements ScriptEngine {
 
                 NSAppleEventDescriptor event = toNSAppleEventDescriptor(context);
                 NSAppleEventDescriptor r = as.executeAppleEvent_error(event, error);
-Debug.println(Level.FINE, "event: " + r + "\n" + (r == null ? error.getValueAs(NSDictionary.class).toString() : ""));
+logger.log(Level.DEBUG, "event: " + r + "\n" + (r == null ? error.getValueAs(NSDictionary.class).toString() : ""));
 
                 return as.executeAndReturnError(error);
             });
             if (desc != null) {
-Debug.printf(Level.FINE, "%08x, %s, %s", desc.descriptorType(), Arrays.toString(ByteUtil.getBeBytes(desc.descriptorType())), new String(ByteUtil.getBeBytes(desc.descriptorType())));
+logger.log(Level.DEBUG, "%08x, %s, %s", desc.descriptorType(), Arrays.toString(ByteUtil.getBeBytes(desc.descriptorType())), new String(ByteUtil.getBeBytes(desc.descriptorType())));
                 return converter.toJava(desc);
             } else {
                 NSDictionary d = error.getValueAs(NSDictionary.class);
@@ -197,7 +199,7 @@ e.printStackTrace(System.err);
         Object args = value;
 
         int pid = NSProcessInfo.processInfo().processIdentifier();
-Debug.println(Level.FINE, "pid: " + pid);
+logger.log(Level.DEBUG, "pid: " + pid);
 
         NSAppleEventDescriptor targetAddress = NSAppleEventDescriptor.descriptorWithDescriptorType_bytes_length(
             NSAppleEventDescriptor.typeKernelProcessID,
@@ -227,5 +229,3 @@ Debug.println(Level.FINE, "pid: " + pid);
         return event;
     }
 }
-
-/* */

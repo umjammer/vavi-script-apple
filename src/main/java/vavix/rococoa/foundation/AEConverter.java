@@ -14,6 +14,8 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -31,8 +33,6 @@ import javax.imageio.ImageIO;
 import org.rococoa.cocoa.foundation.NSData;
 import org.rococoa.cocoa.foundation.NSDate;
 
-import vavi.util.Debug;
-
 
 /**
  * AEConverter.
@@ -41,6 +41,8 @@ import vavi.util.Debug;
  * @version 0.00 2022/03/06 umjammer initial version <br>
  */
 public class AEConverter {
+
+    private static final Logger logger = System.getLogger(AEConverter.class.getName());
 
     /** ae -> java */
     private final Map<Integer, Function<NSAppleEventDescriptor, Object>> handlerDict = new HashMap<>();
@@ -96,7 +98,7 @@ public class AEConverter {
         int type = desc.descriptorType();
         Function<NSAppleEventDescriptor, Object> handlerInvocation = handlerDict.get(type);
         if (handlerInvocation == null) {
-Debug.println("no handlar: " + desc.descriptorType());
+logger.log(Level.DEBUG, "no handler: " + desc.descriptorType());
             return desc.data().getBytes();
         } else {
             return handlerInvocation.apply(desc);
@@ -237,9 +239,8 @@ Debug.println("no handlar: " + desc.descriptorType());
             return NSAppleEventDescriptor.alloc().descriptorWithDate(date);
         }
 
-        if (self instanceof BufferedImage) {
+        if (self instanceof BufferedImage image) {
             try {
-                BufferedImage image = (BufferedImage) self;
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 ImageIO.write(image, "TIFF", baos);
                 NSData data = NSData.dataWithBytes(baos.toByteArray());
@@ -287,7 +288,7 @@ Debug.println("no handlar: " + desc.descriptorType());
             return aeDescriptorValue((Number) self);
         }
 
-Debug.println("unhandled :" + self.getClass());
+logger.log(Level.DEBUG, "unhandled :" + self.getClass());
         return NSAppleEventDescriptor.descriptorWithString(String.valueOf(self));
     }
 
@@ -335,5 +336,3 @@ Debug.println("unhandled :" + self.getClass());
         }
     }
 }
-
-/* */

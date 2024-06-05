@@ -49,8 +49,9 @@ import org.scijava.nativelib.NativeLoader;
 /**
  * AppleScriptEngine implements JSR 223 for AppleScript on Mac OS X
  */
+@Deprecated
 public class AppleScriptEngine implements ScriptEngine {
-    static Logger logger = Logger.getLogger(AppleScriptEngine.class.getName());
+    static final Logger logger = Logger.getLogger(AppleScriptEngine.class.getName());
     private static native void initNative();
 
     private static native long createContextFrom(Object object);

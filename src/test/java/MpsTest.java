@@ -5,9 +5,8 @@ import java.util.ArrayList;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
-import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 
@@ -22,8 +21,7 @@ class MpsTest {
 
     // on github: Not authorized to send Apple events to System Events.
     @Test
-    @DisabledIfEnvironmentVariable(named = "GITHUB_WORKFLOW", matches = ".*")
-    @EnabledIfSystemProperty(named = "os.arch", matches = "x86_64")
+    @Disabled("deprecated")
     void test() throws Exception {
         ScriptEngineManager factory = new ScriptEngineManager();
 
