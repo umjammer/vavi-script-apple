@@ -1,11 +1,13 @@
 [![Release](https://jitpack.io/v/umjammer/vavi-script-apple.svg)](https://jitpack.io/#umjammer/vavi-script-apple)
-[![Java CI with Maven](https://github.com/umjammer/vavi-script-apple/workflows/Java%20CI%20with%20Maven/badge.svg)](https://github.com/umjammer/vavi-script-apple/actions)
+[![Java CI](https://github.com/umjammer/vavi-script-apple/actions/workflows/maven.yml/badge.svg)](https://github.com/umjammer/vavi-script-apple/actions/workflows/maven.yml)
 [![CodeQL](https://github.com/umjammer/vavi-script-apple/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/umjammer/vavi-script-apple/actions/workflows/codeql-analysis.yml)
 ![Java](https://img.shields.io/badge/Java-17-b07219)
 
 # vavi-script-apple
 
-jsr223 for apple script. mac jdk stopped including the apple script engine after version 6.
+<img alt="logo" src="https://github.com/umjammer/vavi-script-apple/assets/493908/6a97753a-c93c-4857-b295-428e861d5025" width="120"><sub><a gref="https://www.hiclipart.com/free-transparent-background-png-clipart-zumbd">HiClipart</a></sub>
+
+JSR-223 for Apple Script. Mac JDK stopped including the apple script engine after version 6.
 
 rococoa version is included also.
 
@@ -15,15 +17,9 @@ Note: this is a fork of https://github.com/mik3hall/AppleScriptEngine
 
 ### maven
 
-   * repository
-
 https://jitpack.io/#umjammer/vavi-script-apple
 
-   * dylib
-
-https://github.com/umjammer/vavi-script-apple/wiki/How-To-Install
-
-* jvm option
+### jvm option
 
 ```
       -Djava.library.path=${project.build.testOutputDirectory}              # for AppleScriptEngine
@@ -31,13 +27,21 @@ https://github.com/umjammer/vavi-script-apple/wiki/How-To-Install
       -XstartOnFirstThread
 ```
 
-## caution
+## Usage
+
+### caution
 
 ~~this package includes both jni and jnr version.
 the name "AppleScript" conflicts and the engine manager returns `null`.
 so that specify long name for each like "AppleScriptEngine", "AppleScriptRococoa".~~
 
 jni version is deprecated
+
+## References
+
+* sticky notification
+    * https://github.com/vjeantet/alerter
+* https://maven.apache.org/plugins/maven-scripting-plugin/
 
 ## TODO
 
@@ -54,6 +58,3 @@ jni version is deprecated
 |jni     | OK                  | ~~crash~~<sup>*1</sup>  | OK           |
 
 <sub>[1] application path needs to be specified by full path</sub>
-
- * sticky notification
-   * https://github.com/vjeantet/alerter
