@@ -32,9 +32,10 @@ import javax.script.ScriptContext;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 
+@Deprecated
 public class AppleScriptEngineFactory implements ScriptEngineFactory {
 
-    private static Logger logger = Logger.getLogger(AppleScriptEngineFactory.class.getName());
+    private static final Logger logger = Logger.getLogger(AppleScriptEngineFactory.class.getName());
 
     private static native void initNative();
 
@@ -114,7 +115,7 @@ public class AppleScriptEngineFactory implements ScriptEngineFactory {
      */
     public String getLanguageVersion() {
         logger.finest("getLanguageVersion()");
-        final AppleScriptEngine engine = new AppleScriptEngine(AppleScriptEngineFactory.this);
+        AppleScriptEngine engine = new AppleScriptEngine(AppleScriptEngineFactory.this);
         return engine.getLanguageVersion();
     }
 

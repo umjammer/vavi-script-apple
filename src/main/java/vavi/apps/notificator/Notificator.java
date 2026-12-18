@@ -7,10 +7,10 @@
 package vavi.apps.notificator;
 
 
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
-
-import vavi.util.Debug;
 
 
 /**
@@ -25,6 +25,8 @@ import vavi.util.Debug;
  * @version 0.00 2022-07-25 nsano initial version <br>
  */
 public class Notificator {
+
+    private static final Logger logger = System.getLogger(Notificator.class.getName());
 
     /**
      * Check jdk version for each environment!
@@ -51,6 +53,6 @@ public class Notificator {
                 "display notification \"%s\" with title \"%s\" subtitle \"%s\" sound name \"%s\"",
                  message, title, subTitle, sound);
         Object r = engine.eval(script);
-Debug.println(script);
+logger.log(Level.DEBUG, script);
     }
 }

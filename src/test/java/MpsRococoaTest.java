@@ -13,6 +13,7 @@ import org.junit.jupiter.api.condition.OS;
 
 import vavi.util.Debug;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
@@ -35,7 +36,7 @@ Debug.println("engine: " + engine.getClass());
         @SuppressWarnings("unchecked")
         List<List<?>> procs = (List<List<?>>) engine.eval(rdr);
 Debug.println(procs);
-        assertTrue(!procs.isEmpty());
+        assertFalse(procs.isEmpty());
         for (List<?> proc : procs) {
             String pid = proc.get(0).toString();
             String name = proc.get(1).toString();

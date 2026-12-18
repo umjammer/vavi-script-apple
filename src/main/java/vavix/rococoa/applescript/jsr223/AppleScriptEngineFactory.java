@@ -40,13 +40,13 @@ public class AppleScriptEngineFactory implements ScriptEngineFactory {
     };
 
     /** */
-    private AppleScriptEngine scriptEngine;
+    private final AppleScriptEngine scriptEngine;
     /** */
-    private List<String> extensions;
+    private final List<String> extensions;
     /** */
-    private List<String> mimeTypes;
+    private final List<String> mimeTypes;
     /** */
-    private List<String> names;
+    private final List<String> names;
 
     static {
         java.awt.Toolkit.getDefaultToolkit();
@@ -138,5 +138,3 @@ public class AppleScriptEngineFactory implements ScriptEngineFactory {
         return scriptEngine;
     }
 }
-
-/* */
